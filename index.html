@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sasikumar Juttada — Network Engineer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root{
+  --bg:#0B1220;
+  --bg-alt:#121A2C;
+  --bg-card:#161F33;
+  --text:#E9EEF7;
+  --text-muted:#8C9AB3;
+  --border:#243150;
+  --accent:#2DD4BF;
+  --accent-soft:rgba(45,212,191,0.12);
+  --green:#34D399;
+  --radius:14px;
+  --sans:'Inter', sans-serif;
+  --mono:'JetBrains Mono', monospace;
+}
+html[data-theme="light"]{
+  --bg:#FAFBFD;
+  --bg-alt:#F1F4F9;
+  --bg-card:#FFFFFF;
+  --text:#0F1729;
+  --text-muted:#647088;
+  --border:#E3E8F0;
+  --accent:#0E9488;
+  --accent-soft:rgba(14,148,136,0.10);
+  --green:#059669;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.6;
+  transition:background .25s ease, color .25s ease;
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;}
+}
+
+.wrap{max-width:1140px; margin:0 auto; padding:0 24px;}
+section{padding:90px 0;}
+
+/* ===== NAV ===== */
+nav{
+  position:sticky; top:0; z-index:100;
+  background:rgba(11,18,32,0.75);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+html[data-theme="light"] nav{background:rgba(250,251,253,0.8);}
+.nav-inner{
+  max-width:1140px; margin:0 auto; padding:16px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo{
+  font-family:var(--mono); font-weight:600; font-size:18px;
+  width:42px; height:42px; border-radius:10px;
+  background:var(--accent-soft); color:var(--accent);
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none;
+}
+.nav-links{
+  display:flex; gap:28px; list-style:none;
+  font-size:14px; font-weight:500;
+}
+.nav-links a{color:var(--text-muted); text-decoration:none; transition:color .2s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-right{display:flex; align-items:center; gap:14px;}
+.theme-toggle{
+  width:38px; height:38px; border-radius:10px;
+  border:1px solid var(--border); background:var(--bg-card);
+  color:var(--text); cursor:pointer; font-size:16px;
+  display:flex; align-items:center; justify-content:center;
+}
+.nav-cta{
+  font-family:var(--sans); font-weight:600; font-size:13.5px;
+  padding:9px 16px; border-radius:9px;
+  background:var(--accent); color:#04201D; text-decoration:none;
+  white-space:nowrap;
+}
+html[data-theme="light"] .nav-cta{color:#fff;}
+.nav-toggle-mobile{display:none;}
+
+@media (max-width:760px){
+  .nav-links{display:none;}
+  .nav-toggle-mobile{
+    display:flex; width:38px; height:38px; border-radius:10px;
+    border:1px solid var(--border); background:var(--bg-card); color:var(--text);
+    align-items:center; justify-content:center; cursor:pointer; font-size:18px;
+  }
+}
+
+/* ===== HERO ===== */
+.hero{padding:80px 0 60px; text-align:center;}
+.badge{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:13px; font-weight:500; color:var(--green);
+  background:rgba(52,211,153,0.10); border:1px solid rgba(52,211,153,0.25);
+  border-radius:99px; padding:6px 16px; margin-bottom:28px;
+}
+.badge .dot{width:7px; height:7px; border-radius:50%; background:var(--green); animation:pulse 2s infinite;}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(52,211,153,.5);}
+  70%{box-shadow:0 0 0 6px rgba(52,211,153,0);}
+  100%{box-shadow:0 0 0 0 rgba(52,211,153,0);}
+}
+.hero h1{
+  font-size:clamp(36px,7vw,64px);
+  font-weight:800; letter-spacing:-0.02em; line-height:1.1;
+  margin-bottom:10px;
+}
+.hero h1 span{color:var(--accent);}
+.hero .role{
+  font-size:clamp(18px,2.6vw,24px); font-weight:600; color:var(--text-muted);
+  margin-bottom:18px;
+}
+.hero .tagline{
+  max-width:620px; margin:0 auto 36px;
+  color:var(--text-muted); font-size:16px;
+}
+.hero-actions{
+  display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:54px;
+}
+.btn{
+  font-family:var(--sans); font-weight:600; font-size:14px;
+  padding:12px 22px; border-radius:10px; text-decoration:none;
+  border:1px solid var(--border); color:var(--text);
+  transition:border-color .2s, background .2s, color .2s;
+  display:inline-flex; align-items:center; gap:8px; position:relative;
+}
+.btn.primary{background:var(--accent); color:#04201D; border-color:var(--accent);}
+html[data-theme="light"] .btn.primary{color:#fff;}
+.btn.primary:hover{opacity:0.9;}
+.btn:not(.primary):hover{border-color:var(--accent); color:var(--accent);}
+
+/* resume dropdown */
+.dropdown{position:relative;}
+.dropdown-menu{
+  position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+  background:var(--bg-card); border:1px solid var(--border); border-radius:10px;
+  padding:6px; min-width:180px; display:none; flex-direction:column; gap:2px;
+  box-shadow:0 16px 40px -20px rgba(0,0,0,0.5); z-index:20;
+}
+.dropdown.open .dropdown-menu{display:flex;}
+.dropdown-menu a{
+  display:flex; align-items:center; gap:8px;
+  padding:9px 12px; border-radius:7px; font-size:13.5px; font-weight:500;
+  color:var(--text); text-decoration:none; border:none;
+}
+.dropdown-menu a:hover{background:var(--accent-soft); color:var(--accent);}
+
+/* stats */
+.stats{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+  max-width:760px; margin:0 auto 36px;
+}
+.stat{
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:18px 10px;
+}
+.stat .num{font-family:var(--mono); font-size:24px; font-weight:700; color:var(--accent);}
+.stat .lbl{font-size:12px; color:var(--text-muted); margin-top:4px;}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr);}
+}
+
+/* skill pills */
+.pills{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+.pill{
+  font-size:13.5px; font-weight:500;
+  background:var(--bg-card); border:1px solid var(--border); border-radius:99px;
+  padding:8px 16px; color:var(--text-muted);
+}
+
+/* ===== SECTION HEADERS ===== */
+.eyebrow{
+  font-family:var(--mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:10px;
+}
+h2{font-size:clamp(26px,4vw,36px); font-weight:800; letter-spacing:-0.01em; margin-bottom:12px;}
+.section-sub{color:var(--text-muted); max-width:600px; margin-bottom:46px;}
+
+/* ===== SKILLS ===== */
+.skills-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px;
+}
+.skill-card{
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:24px;
+  transition:border-color .2s, transform .2s;
+}
+.skill-card:hover{border-color:var(--accent); transform:translateY(-3px);}
+.skill-card .icon{font-size:26px; margin-bottom:14px; display:block;}
+.skill-card h3{font-size:16px; margin-bottom:10px;}
+.skill-card .chips{display:flex; flex-wrap:wrap; gap:6px;}
+.skill-card .chips span{
+  font-size:12px; background:var(--bg-alt); border:1px solid var(--border);
+  border-radius:6px; padding:4px 9px; color:var(--text-muted);
+}
+
+/* ===== EXPERIENCE TIMELINE ===== */
+.timeline{position:relative; padding-left:32px;}
+.timeline::before{
+  content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+  background:var(--border);
+}
+.tl-item{position:relative; padding-bottom:42px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{
+  content:''; position:absolute; left:-32px; top:4px;
+  width:14px; height:14px; border-radius:50%;
+  background:var(--bg); border:2px solid var(--accent);
+}
+.tl-meta{
+  font-family:var(--mono); font-size:12px; color:var(--text-muted);
+  display:flex; gap:12px; align-items:center; margin-bottom:6px; flex-wrap:wrap;
+}
+.tl-meta .current{
+  color:var(--green); border:1px solid rgba(52,211,153,0.3); border-radius:6px;
+  padding:1px 8px; font-size:11px;
+}
+.tl-item h3{font-size:18px; margin-bottom:2px;}
+.tl-item .role{color:var(--text-muted); font-size:13.5px; margin-bottom:14px;}
+.tl-item ul{list-style:none; display:flex; flex-direction:column; gap:9px;}
+.tl-item li{font-size:14.5px; color:var(--text); padding-left:18px; position:relative;}
+.tl-item li::before{content:'—'; position:absolute; left:0; color:var(--accent);}
+
+/* ===== CERTS ===== */
+.cert-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+.cert-card{
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:24px;
+}
+.cert-card .badge-icon{
+  width:46px; height:46px; border-radius:10px;
+  background:var(--accent-soft); color:var(--accent);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-weight:600; font-size:13px; margin-bottom:14px;
+}
+.cert-card h3{font-size:16px; margin-bottom:6px;}
+.cert-card p{font-size:13.5px; color:var(--text-muted);}
+
+/* ===== ABOUT / EDUCATION ===== */
+.about-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:40px;}
+.about-grid p{color:var(--text-muted); margin-bottom:16px; font-size:15px;}
+.about-list{list-style:none; display:flex; flex-direction:column; gap:14px;}
+.about-list li{
+  background:var(--bg-card); border:1px solid var(--border); border-radius:10px;
+  padding:14px 18px; font-size:14.5px;
+}
+.about-list li b{display:block; font-size:13px; color:var(--accent); margin-bottom:4px; font-family:var(--mono); letter-spacing:0.04em;}
+@media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+
+/* ===== CONTACT ===== */
+.contact-box{
+  background:var(--bg-card); border:1px solid var(--border); border-radius:20px;
+  padding:50px 40px; text-align:center;
+}
+.contact-box .badge{margin-bottom:22px;}
+.contact-box h2{margin-bottom:14px;}
+.contact-box p{color:var(--text-muted); max-width:520px; margin:0 auto 30px;}
+.contact-grid{
+  display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:30px;
+}
+.contact-grid .item{
+  background:var(--bg-alt); border:1px solid var(--border); border-radius:10px;
+  padding:12px 20px; font-size:13.5px; display:flex; align-items:center; gap:10px;
+  text-decoration:none; color:var(--text); transition:border-color .2s, color .2s;
+}
+.contact-grid .item:hover{border-color:var(--accent); color:var(--accent);}
+
+footer{
+  text-align:center; padding:30px 0 50px;
+  font-size:13px; color:var(--text-muted);
+  border-top:1px solid var(--border);
+}
+footer a{color:var(--text-muted); text-decoration:none;}
+footer a:hover{color:var(--accent);}
+
+/* reveal */
+.reveal{opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .55s ease;}
+.reveal.visible{opacity:1; transform:translateY(0);}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1; transform:none;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#hero">SJ</a>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#about">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      <div class="dropdown" id="resumeDropdown">
+        <a class="nav-cta" href="#" id="resumeBtn">Resume ↓</a>
+        <div class="dropdown-menu">
+          <a href="Sasikumar_Juttada_Resume.pdf" download>📄 PDF</a>
+          <a href="Sasikumar_Juttada_Resume.docx" download>📝 Word (.docx)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span>Available for opportunities</div>
+    <h1>Sasikumar <span>Juttada</span></h1>
+    <div class="role">Network Engineer</div>
+    <p class="tagline">
+      Keeping enterprise networks fast, secure, and online — routing, switching,
+      and hybrid cloud connectivity across a 2,700+ device infrastructure.
+    </p>
+
+    <div class="hero-actions">
+      <div class="dropdown" id="resumeDropdownHero">
+        <a class="btn primary" href="#" id="resumeBtnHero">⬇ Download Resume</a>
+        <div class="dropdown-menu">
+          <a href="Sasikumar_Juttada_Resume.pdf" download>📄 PDF</a>
+          <a href="Sasikumar_Juttada_Resume.docx" download>📝 Word (.docx)</a>
+        </div>
+      </div>
+      <a class="btn" href="https://www.linkedin.com/in/sasikumar-juttada-489395208" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="#contact">Let's Talk →</a>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="num">4+</div><div class="lbl">Years Experience</div></div>
+      <div class="stat"><div class="num">2,700+</div><div class="lbl">Devices Managed</div></div>
+      <div class="stat"><div class="num">7</div><div class="lbl">SD-WAN ISPs</div></div>
+      <div class="stat"><div class="num">P2–P4</div><div class="lbl">Incidents Resolved</div></div>
+    </div>
+
+    <div class="pills reveal">
+      <span class="pill">🔁 BGP / OSPF</span>
+      <span class="pill">🧱 VLAN &amp; STP</span>
+      <span class="pill">☁️ Azure Networking</span>
+      <span class="pill">🛡️ ACL &amp; Firewalls</span>
+      <span class="pill">📊 SolarWinds / LogicMonitor</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow reveal">Skills</div>
+    <h2 class="reveal">What I work with</h2>
+    <p class="section-sub reveal">Hands-on across the full enterprise network stack — from the access layer to hybrid cloud.</p>
+
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <span class="icon">🔁</span>
+        <h3>Routing &amp; Traffic Engineering</h3>
+        <div class="chips">
+          <span>BGP</span><span>OSPF</span><span>HSRP/VRRP</span><span>MPLS</span><span>SD-WAN</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="icon">🧱</span>
+        <h3>Switching &amp; L2/L3 Design</h3>
+        <div class="chips">
+          <span>VLAN</span><span>STP (PVST/RSTP/MSTP)</span><span>EtherChannel</span><span>Trunking</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="icon">🛡️</span>
+        <h3>Security &amp; Segmentation</h3>
+        <div class="chips">
+          <span>ACLs</span><span>Palo Alto</span><span>Azure NSGs</span><span>Segmentation</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="icon">☁️</span>
+        <h3>Cloud &amp; Hybrid Networking</h3>
+        <div class="chips">
+          <span>Azure VNet</span><span>VPN Gateway</span><span>ExpressRoute</span><span>Load Balancer</span><span>AWS VPC</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="icon">🌐</span>
+        <h3>Core Network Services</h3>
+        <div class="chips">
+          <span>DNS</span><span>DHCP</span><span>NAT/PAT</span><span>Infoblox IPAM</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="icon">📊</span>
+        <h3>Monitoring &amp; ITSM</h3>
+        <div class="chips">
+          <span>SolarWinds</span><span>LogicMonitor</span><span>ServiceNow</span><span>ITIL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow reveal">Experience</div>
+    <h2 class="reveal">Career timeline</h2>
+    <p class="section-sub reveal">From first-line NOC monitoring to owning enterprise LAN operations.</p>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-meta"><span class="current">Current</span><span>02/2022 — Present · Tata Consultancy Services, Hyderabad</span></div>
+        <h3>Network Engineer</h3>
+        <div class="role">Network Administrator — L2 LAN</div>
+        <ul>
+          <li>Managed enterprise LAN/WAN infrastructure of 2,700+ devices — Cisco switches, routers, wireless controllers, SD-WAN appliances, and Palo Alto firewalls.</li>
+          <li>Configured BGP peering and OSPF routing for path optimization, redundancy (HSRP/VRRP), and ISP failover across 7 carriers.</li>
+          <li>Designed VLAN segmentation, STP (PVST/RSTP/MSTP), inter-VLAN routing, and EtherChannel.</li>
+          <li>Implemented ACLs across Cisco and Palo Alto for segmentation and compliance; managed DNS (Infoblox), DHCP, and NAT/PAT.</li>
+          <li>Supported Azure hybrid connectivity — VNet, VPN Gateway, ExpressRoute, Load Balancer, NSGs.</li>
+          <li>Drove change management, runbooks, and RCA-led continuous improvement; resolved P2–P4/VIP incidents within SLA via ServiceNow.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-meta"><span>02/2022 — 2023 · Tata Consultancy Services, Hyderabad</span></div>
+        <h3>Network Operations Engineer</h3>
+        <div class="role">L1 NOC — promoted to L2 LAN Administrator</div>
+        <ul>
+          <li>Monitored global network performance via LogicMonitor and Palo Alto Strata Cloud Manager.</li>
+          <li>Used SolarWinds, Ca-UIM, and ServiceNow for monitoring, security compliance, and ITIL incident handling.</li>
+          <li>Coordinated with SD-WAN vendors — Claro, Lumen, Singtel, Vodafone, AT&amp;T, GTT, Colt.</li>
+          <li>Received the Quarterly Performer Award; promoted to L2 on technical proficiency and reliability.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="wrap">
+    <div class="eyebrow reveal">Certifications</div>
+    <h2 class="reveal">Credentials &amp; badges</h2>
+    <p class="section-sub reveal">Verified networking and cloud certifications.</p>
+
+    <div class="cert-grid reveal">
+      <div class="cert-card">
+        <div class="badge-icon">CCNA</div>
+        <h3>Cisco Certified Network Associate</h3>
+        <p>RJP Infotek — core routing, switching, and networking fundamentals.</p>
+      </div>
+      <div class="cert-card">
+        <div class="badge-icon">AZ-700</div>
+        <h3>Azure Networking Solutions</h3>
+        <p>Microsoft Certified — Designing and Implementing Microsoft Azure Networking Solutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / EDUCATION -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow reveal">Background</div>
+    <h2 class="reveal">Education &amp; achievements</h2>
+
+    <div class="about-grid reveal">
+      <div>
+        <p>
+          I started in an L1 NOC role monitoring global network infrastructure, and was promoted
+          to L2 LAN Administrator based on technical proficiency in troubleshooting and supporting
+          enterprise infrastructure. Along the way I picked up CCNA and AZ-700 certifications to
+          back hands-on experience with formal credentials.
+        </p>
+        <p>
+          My engineering background is in Mechanical Engineering — a different starting point
+          than most networking paths, but one that's translated into a methodical, systems-first
+          approach to troubleshooting and documentation.
+        </p>
+      </div>
+      <ul class="about-list">
+        <li><b>Education</b>Bachelor of Engineering, Mechanical Engineering — Gayathri Vidya Parishad College of Engineering, 2020</li>
+        <li><b>Award</b>Quarterly Performer Award — Tata Consultancy Services</li>
+        <li><b>Promotion</b>L1 NOC Engineer → L2 LAN Administrator, based on performance and technical proficiency</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div class="badge"><span class="dot"></span>Available for new opportunities</div>
+      <h2>Let's connect</h2>
+      <p>
+        Open to Network Engineer roles across routing &amp; switching, security, and hybrid cloud
+        networking. Based in Hyderabad, available for relocation and remote work.
+      </p>
+      <div class="contact-grid">
+        <a class="item" href="mailto:sasiamma1998@gmail.com">✉️ sasiamma1998@gmail.com</a>
+        <a class="item" href="tel:+918309133109">📞 +91 83091 33109</a>
+        <a class="item" href="https://www.linkedin.com/in/sasikumar-juttada-489395208" target="_blank" rel="noopener">🔗 LinkedIn</a>
+        <span class="item" style="cursor:default;">📍 Hyderabad, India</span>
+      </div>
+      <div class="dropdown" id="resumeDropdownContact" style="display:inline-block;">
+        <a class="btn primary" href="#" id="resumeBtnContact">⬇ Download Resume</a>
+        <div class="dropdown-menu">
+          <a href="Sasikumar_Juttada_Resume.pdf" download>📄 PDF</a>
+          <a href="Sasikumar_Juttada_Resume.docx" download>📝 Word (.docx)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built by Sasikumar Juttada · <a href="https://www.linkedin.com/in/sasikumar-juttada-489395208" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:sasiamma1998@gmail.com">Email</a>
+</footer>
+
+<script>
+// theme toggle
+const root = document.documentElement;
+const toggle = document.getElementById('themeToggle');
+function applyTheme(t){
+  root.setAttribute('data-theme', t);
+  toggle.textContent = t === 'dark' ? '🌙' : '☀️';
+  try{ localStorage.setItem('theme', t); }catch(e){}
+}
+let saved = 'dark';
+try{ saved = localStorage.getItem('theme') || 'dark'; }catch(e){}
+applyTheme(saved);
+toggle.addEventListener('click', () => {
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+// resume dropdowns
+['resumeDropdown','resumeDropdownHero','resumeDropdownContact'].forEach(id => {
+  const dd = document.getElementById(id);
+  const btn = dd.querySelector('a');
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelectorAll('.dropdown').forEach(o => { if(o!==dd) o.classList.remove('open'); });
+    dd.classList.toggle('open');
+  });
+});
+document.addEventListener('click', (e) => {
+  document.querySelectorAll('.dropdown').forEach(dd => {
+    if(!dd.contains(e.target)) dd.classList.remove('open');
+  });
+});
+
+// reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
